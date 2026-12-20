@@ -1,0 +1,90 @@
+name: Build and test wheels
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wheels:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel, windows-2025, windows-11-arm]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pypa/cibuildwheel@v3.4.0
+        env:
+          CIBW_BUILD: "cp310-* cp311-*"
+          CIBW_SKIP: "*-musllinux_* cp310-win_arm64"
+          CIBW_ARCHS: native
+          CIBW_TEST_COMMAND: "python -I -m unittest discover -s {project}/tests -v"
+          CIBW_BUILD_VERBOSITY: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.os }}
+          path: wheelhouse/*.whl
+          if-no-files-found: error
+
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: |
+          python tools_embed_view.py
+          git diff --exit-code -- focus/view.h
+          python -m pip install build twine
+          python -m build --sdist
+          python -m twine check --strict dist/*.tar.gz
+          python -m pip install dist/*.tar.gz
+          python -I -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  # Publish tested files to a separate, versioned Git branch for offline
+  # installation. This job never runs package code or receives a PyPI token.
+  bundle:
+    if: always() && startsWith(github.ref, 'refs/tags/v') && needs.source.result == 'success'
+    needs: [source, wheels]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/packages
+          merge-multiple: true
+      - name: Collect wheels with their source revision and checksums
+        env:
+          PACKAGE_DIR: ${{ runner.temp }}/packages
+          BUILD_RESULT: ${{ needs.wheels.result }}
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="wheels/${GITHUB_REF_NAME}"
+          git switch --orphan "$branch"
+          cp "$PACKAGE_DIR"/stromacount-*.tar.gz .
+          find "$PACKAGE_DIR" -maxdepth 1 -name 'stromacount-*.whl' -type f -exec cp '{}' . \;
+          printf 'Source revision %s\nWheel jobs %s\n' "$GITHUB_SHA" "$BUILD_RESULT" > BUILD.txt
+          find . -maxdepth 1 -type f \( -name '*.whl' -o -name '*.tar.gz' \) -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          git add BUILD.txt SHA256SUMS stromacount-*
+          git commit -m "Distributions for $GITHUB_REF_NAME"
+          git push origin "HEAD:refs/heads/$branch"

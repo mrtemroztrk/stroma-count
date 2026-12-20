@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stromacount"
+version = "0.6.0"
+description = "Explore tumor and stroma candidates in pancreatic H&E images and measure labeled tissue masks."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["histology", "PDAC", "stroma", "pathology", "pancreas"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: C",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+[tool.setuptools]
+packages = []
+py-modules = []
+
+[project.urls]
+Repository = "https://github.com/mrtemroztrk/stroma-count"
+Documentation = "https://github.com/mrtemroztrk/stroma-count/blob/main/docs/usage.md"
+Issues = "https://github.com/mrtemroztrk/stroma-count/issues"

@@ -1,0 +1,5 @@
+include *.h *.c
+recursive-include dots *.h *.c
+recursive-include focus *.h *.c
+include focus/view.html tools_embed_view.py docs/usage.md
+recursive-include tests *.py

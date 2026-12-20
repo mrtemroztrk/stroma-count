@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>StromaCount</title>
+<style>
+:root { color-scheme:light; --line:#dfe2e5; --quiet:#535c65; --work:#e7e9eb }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; height:100vh; height:100dvh; display:flex; overflow:hidden; background:var(--work); color:#20252b; font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums }
+input,button,select { font:inherit; color:inherit; margin:0; cursor:pointer }
+button { background:transparent; border:0; border-radius:3px; color:var(--quiet); display:inline-flex; align-items:center; justify-content:center; padding:0; height:30px; min-width:30px }
+button:hover, #types label:hover { background:#eef0f2; color:#15191d }
+button:active { background:#e1e5e9 }
+button:focus-visible,select:focus-visible,input[type=range]:focus-visible,label:has(input:focus-visible) { outline:2px solid #2665ae; outline-offset:1px }
+svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex:none; pointer-events:none }
+#panel { flex:none; width:min(248px,87vw); height:100%; display:flex; flex-direction:column; background:#fff; border-right:1px solid #cdd2d6; z-index:2 }
+header, .heading, #zoom { display:flex; align-items:center; justify-content:space-between }
+header { height:51px; flex:none; padding:0 10px 0 18px; border-bottom:1px solid var(--line) }
+h1,h2 { margin:0; font-weight:600 }
+h1 { font-size:16px; letter-spacing:-.45px }
+h2 { font-size:13px; line-height:20px }
+#controls { flex:1; overflow:auto; min-height:0; scrollbar-width:thin }
+section { padding:16px 18px 17px; border-bottom:1px solid var(--line) }
+#mode,#subset { width:100%; font-size:12px; background:#fff; border:1px solid #cbd0d5; border-radius:3px; height:30px; padding:0 5px; margin:0 0 16px }
+.heading { margin-bottom:8px }
+#visible { font-size:12px; padding:0 6px; margin-right:-6px; height:24px }
+#types { margin:0 -8px }
+#types label { position:relative; display:flex; gap:10px; height:35px; border-radius:3px; align-items:center; padding:0 8px; cursor:pointer; user-select:none }
+#types input { position:absolute; width:1px; height:1px; opacity:0 }
+#types i { width:10px; height:10px; border-radius:50%; flex:none }
+#types svg { margin-left:auto; color:#4e5963 }
+#types input:checked ~ .off, #types input:not(:checked) ~ .on { display:none }
+#types input:not(:checked) ~ * { color:#747d85 }
+#types input:not(:checked) ~ i { background:transparent !important; border:1px solid #9098a0 }
+.setting { display:grid; grid-template-columns:48px 1fr 39px; align-items:center; gap:8px; height:32px }
+.setting:first-of-type { margin-top:9px }
+.setting output { text-align:right; font-size:12px; color:var(--quiet) }
+input[type=range] { width:100%; min-width:0; height:18px; appearance:none; background:none; --rail:linear-gradient(to right,#58636e var(--fill),#dadee2 var(--fill)) }
+input[type=range]::-webkit-slider-runnable-track { height:3px; background:var(--rail); border-radius:2px }
+input[type=range]::-webkit-slider-thumb { appearance:none; width:12px; height:12px; margin-top:-4.5px; background:white; border:1.5px solid #48525c; border-radius:50% }
+input[type=range]::-moz-range-track { height:3px; background:var(--rail) }
+input[type=range]::-moz-range-thumb { background:white; border:1.5px solid #48525c; width:10px; height:10px; border-radius:50% }
+#point { border:0 }
+#point button { height:24px; min-width:24px; margin-right:-4px }
+dl { display:grid; grid-template-columns:auto 1fr; gap:8px; font-size:12px; margin:12px 0 0 }
+dt { color:var(--quiet) }
+dd { margin:0; text-align:right; overflow-wrap:anywhere }
+#zoom { padding:10px 12px; border-top:1px solid var(--line); flex:none }
+#zoom output { text-align:center; min-width:48px; font-size:12px }
+#fit { padding:0 6px; gap:6px; font-size:12px; color:#2f363d }
+#zoom .divider { height:17px; border-left:1px solid var(--line); margin:0 3px }
+#viewport { flex:1; min-width:0; position:relative; overflow:hidden }
+canvas { position:absolute; width:100%; height:100%; cursor:grab; touch-action:none; outline:none }
+canvas:active { cursor:grabbing }
+#open { position:absolute; top:12px; left:12px; z-index:1; width:34px; height:34px; background:#fff; border:1px solid #c8cdd2 }
+#open:hover { background:#f3f5f6 }
+@media(max-width:660px) {
+ #panel { position:absolute; left:0; top:0 }
+ #types label { height:40px }
+}
+@media(max-height:620px) {
+ header { height:42px }
+ section { padding-top:10px; padding-bottom:10px }
+ #types label { height:30px }
+ #zoom { padding-block:6px }
+}
+#reference label,.key{display:flex;align-items:center;gap:7px;font-size:12px}
+#reference input{accent-color:#34424d}
+#reference h2{margin-bottom:10px}
+#shown{font-size:12px;color:var(--quiet)}
+.key{margin-top:7px;color:var(--quiet)}
+.key i{height:9px;width:9px;border-radius:50%;border:1.5px solid #44515c}
+.key i:first-child{background:#44515c}.key i+i{margin-left:9px}
+#subset{margin:12px 0 2px}
+#maskKey{margin-top:7px;font-size:12px;color:var(--quiet)}
+#maskKey:before{content:"";display:inline-block;width:9px;height:9px;background:#f3c456;border:1px solid #946019;margin-right:7px}
+section{padding:14px 16px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+ <defs>
+  <symbol id="panelIcon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M10 4v16"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+  <symbol id="eyeOff" viewBox="0 0 24 24"><path d="M3 3l18 18M9.6 5.3a10 10 0 0 1 2.4-.3c6.4 0 10 7 10 7a21 21 0 0 1-3 3.9M5.3 7.9A20 20 0 0 0 2 12s3.6 7 10 7c1.6 0 3-.4 4.2-1M9.8 9.8a3.1 3.1 0 0 0 4.4 4.4"/></symbol>
+ </defs>
+</svg>
+<aside id="panel" aria-label="Slide controls">
+ <header>
+  <h1>StromaCount</h1>
+  <button id="close" aria-label="Collapse panel" title="Collapse panel"><svg aria-hidden="true"><use href="#panelIcon"/></svg></button>
+ </header>
+ <div id="controls">
+  <section id="reference" hidden>
+   <div class="heading"><h2 id="study"></h2><output id="shown"></output></div>
+   <select id="mode" aria-label="Annotation view">
+    <option value="model">Scored predictions</option>
+    <option value="ref">Reference points</option>
+    <option value="errors">Disagreements</option>
+    <option value="tp">Tumor detected</option>
+    <option value="fn">Tumor missed</option>
+    <option value="fp">False positives</option>
+    <option value="tn">True negatives</option>
+    <option value="na">Outside evaluation</option>
+    <option value="all">All predictions</option>
+   </select>
+   <label id="maskSwitch" hidden><input type="checkbox" id="overlay" checked>Reference overlay</label>
+   <div id="maskKey" hidden></div>
+  </section>
+  <section aria-labelledby="layersTitle">
+   <div class="heading"><h2 id="layersTitle">Tissue layers</h2><button id="visible" aria-controls="types">Hide all</button></div>
+   <div id="types"></div>
+   <select id="subset" aria-label="Review status">
+    <option value="all">All candidates</option>
+    <option value="keep">Screened only</option>
+    <option value="review">Needs review only</option>
+   </select>
+   <div class="key" id="status"><i></i>Screened<i></i>Needs review</div>
+   <template id="layer"><label><input type="checkbox" checked><i></i><span></span>
+    <svg class="on" aria-hidden="true"><use href="#eye"/></svg>
+    <svg class="off" aria-hidden="true"><use href="#eyeOff"/></svg>
+   </label></template>
+  </section>
+  <section aria-labelledby="markerTitle">
+   <h2 id="markerTitle">Markers</h2>
+   <div class="setting"><label for="radius">Size</label><input type="range" id="radius" min="2" max="16" value="5"><output for="radius" id="sizeText"></output></div>
+   <div class="setting"><label for="alpha">Opacity</label><input id="alpha" type="range" min="10" max="100" value="85"><output for="alpha" id="opacityText"></output></div>
+  </section>
+  <section id="point" hidden aria-label="Selected point">
+   <div class="heading"><h2>Selected point</h2><button id="clear" title="Clear selection" aria-label="Clear selection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+   <dl id="values"></dl>
+  </section>
+ </div>
+ <nav id="zoom" aria-label="Zoom">
+  <button id="minus" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  <output id="magnification" aria-label="Image zoom"></output>
+  <button id="plus" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+  <span class="divider"></span>
+  <button id="fit" title="Fit slide" aria-label="Fit slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>Fit</button>
+ </nav>
+</aside>
+<main id="viewport">
+ <canvas id="slide" tabindex="0" aria-label="Histology slide"></canvas>
+ <button id="open" aria-label="Show panel" title="Show panel" aria-controls="panel" hidden><svg aria-hidden="true"><use href="#panelIcon"/></svg></button>
+</main>
+<script>
+"use strict";
+const data=__DOT_DATA__;
+const $=id=>document.getElementById(id), canvas=$("slide"),ctx=canvas.getContext("2d"),mode=$("mode");
+const {w,h,points,reference}=data;
+const names=["","Stroma","Tumor"];
+const colors=["","#00865a","#d52132"];
+const measures=["Red depth","Green depth","Local green depth","Dark purple fraction","Dark pixel fraction","Tissue coverage","Green variation","Local green variation","Green–blue correlation","Alignment","Local contrast","Color variation","Baseline","Lumen contrast","Relative contrast","Relative variation","Relative depth","Regional stain"];
+const subset=$("subset"),overlay=$("overlay"),mask=new Image();
+const region=!!(data.overlay||data.paths);
+function layer(p){return mode.value==="ref"&&p[3]?p[3]:p[2]}
+function filter(p){
+ if(subset.value==="review"&&!p[8]||subset.value==="keep"&&p[8])return false;
+ if(!reference||mode.value==="all")return true;
+ if(mode.value==="na")return !p[3];
+ if(!p[3])return false;
+ switch(mode.value){
+  case "errors":return p[2]!==p[3];
+  case "tp":return p[2]===2&&p[3]===2;
+  case "fn":return p[2]===1&&p[3]===2;
+  case "fp":return p[2]===2&&p[3]===1;
+  case "tn":return p[2]===1&&p[3]===1;
+  default:return true;
+ }
+}
+const img=document.createElement("canvas");img.width=w;img.height=h;
+const ic=img.getContext("2d");
+for(let y=0;y<h;y+=128){
+ const rows=Math.min(128,h-y),rgb=atob(data.rgb.slice(y*w*4,(y+rows)*w*4)),part=ic.createImageData(w,rows);
+ for(let i=0,j=0;i<rgb.length;i+=3,j+=4){part.data[j]=rgb.charCodeAt(i);part.data[j+1]=rgb.charCodeAt(i+1);part.data[j+2]=rgb.charCodeAt(i+2);part.data[j+3]=255}
+ ic.putImageData(part,0,y);
+}
+data.rgb=null;
+const boxes=[], narrow=matchMedia("(max-width:660px)");
+let scale=1,min=1,dx=0,dy=0,width=0,height=0,picked=null,savedLayers=null;
+$("reference").hidden=!reference;
+$("study").textContent=data.study||"";
+if(region){
+ $("maskSwitch").hidden=$("maskKey").hidden=false;
+ $("maskKey").textContent=data.paths?"Cancer-rich region":"PDAC mask";
+ if(data.overlay){mask.onload=()=>draw();mask.src="data:image/png;base64,"+data.overlay;data.overlay=null}
+ overlay.onchange=()=>{$("maskKey").hidden=!overlay.checked;draw()};
+}
+function drawReference(){
+ if(!region||!overlay.checked)return;
+ ctx.save();
+ if(data.paths){
+  ctx.translate(dx,dy);ctx.scale(scale,scale);ctx.fillStyle="rgba(247,190,44,.34)";
+  ctx.strokeStyle="#875003";ctx.lineWidth=1.2/scale;
+  for(const [kind,path] of data.paths)if(kind===2){
+   ctx.beginPath();for(const [x,y] of path)ctx.lineTo(x,y);ctx.closePath();ctx.fill();ctx.stroke();
+  }
+ }else if(mask.naturalWidth)ctx.drawImage(mask,dx,dy,w*scale,h*scale);
+ ctx.restore();
+}
+function panel(show){
+ $("panel").hidden=!show;
+ $("open").hidden=show;
+}
+$("open").onclick=()=>panel(true);
+$("close").onclick=()=>panel(false);
+narrow.onchange=()=>panel(!narrow.matches);
+panel(!narrow.matches);
+function visibility(){
+ const partial=savedLayers&&savedLayers.some(on=>!on);
+ $("visible").textContent=boxes.some(b=>b.checked)?"Hide all":partial?"Restore":"Show all";
+ if(picked&&!boxes[layer(picked)].checked)selectPoint(null);
+ else draw();
+}
+for(const k of [1,2]){
+ const row=$("layer").content.firstElementChild.cloneNode(true);
+ boxes[k]=row.querySelector("input");
+ boxes[k].onchange=()=>{savedLayers=null;visibility()};
+ row.querySelector("i").style.backgroundColor=colors[k];
+ row.querySelector("span").textContent=names[k];
+ $("types").append(row);
+}
+$("visible").onclick=()=>{
+ if(boxes.some(b=>b.checked)){
+  savedLayers=boxes.map(b=>b.checked);
+  boxes.forEach(b=>b.checked=false);
+ }else{
+  boxes.forEach((b,i)=>b.checked=savedLayers?savedLayers[i]:true);
+  savedLayers=null;
+ }
+ visibility();
+};
+function markers(){
+ for(const [key,output,unit] of [["radius","sizeText"," px"],["alpha","opacityText","%"]]){
+  const el=$(key);
+  el.style.setProperty("--fill",100*(el.value-el.min)/(el.max-el.min)+"%");
+  $(output).textContent=el.value+unit;
+ }
+ draw();
+}
+$("radius").oninput=$("alpha").oninput=markers;
+function update(){
+ const ref=mode.value==="ref";
+ $("status").hidden=ref;
+ for(const k of [1,2]){
+  const row=boxes[k].parentElement;
+  row.querySelector("span").textContent=ref&&region?(k===1?"Outside region":"Tumor region"):names[k];
+  row.querySelector("i").style.backgroundColor=ref&&region&&k===1?"#3657a8":colors[k];
+ }
+ selectPoint(null);
+}
+mode.onchange=subset.onchange=update;
+if(reference){
+ const setMode=()=>{const key=location.hash.slice(1);mode.value=[...mode.options].some(o=>o.value===key)?key:"model";update()};
+ window.onhashchange=setMode;setMode();
+}
+function draw(){
+ if(!width||!height)return;
+ ctx.clearRect(0,0,width,height);
+ ctx.drawImage(img,dx,dy,w*scale,h*scale);drawReference();
+ if(reference)$("shown").textContent=points.filter(p=>filter(p)&&boxes[layer(p)].checked).length.toLocaleString("en-US");
+ $("magnification").textContent=Math.round(100*scale)+"%";
+ if(!boxes.some(b=>b.checked))return;
+ const r=Number($("radius").value)/2;
+ ctx.globalAlpha=Number($("alpha").value)/100;
+ ctx.strokeStyle="#fff";ctx.lineWidth=.7;
+ for(const p of points){
+  const k=layer(p);
+  if(!boxes[k].checked||!filter(p))continue;
+  const x=p[0]*scale+dx,y=p[1]*scale+dy;
+  if(x< -r||x>width+r||y< -r||y>height+r)continue;
+  ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);const ref=mode.value==="ref";
+  const color=ref&&region&&k===1?"#3657a8":colors[k];
+  if(!ref&&p[8]){
+   ctx.lineWidth=2.2;ctx.strokeStyle="#fff";ctx.stroke();ctx.lineWidth=1.3;ctx.strokeStyle=color;ctx.stroke();
+  }else{
+   ctx.fillStyle=color;ctx.fill();ctx.lineWidth=.7;ctx.strokeStyle="#fff";ctx.stroke();
+  }
+ }
+ ctx.globalAlpha=1;
+ if(picked){
+  ctx.beginPath();ctx.arc(dx+picked[0]*scale,dy+picked[1]*scale,r+3.5,0,2*Math.PI);
+  ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.stroke();ctx.lineWidth=1.5;ctx.strokeStyle="#1d242c";ctx.stroke();
+ }
+}
+function fit(){
+ scale=min;dx=(width-w*scale)/2;dy=(height-h*scale)/2;draw()
+}
+function resize(){
+ const b=canvas.getBoundingClientRect(),ratio=window.devicePixelRatio||1;
+ if(!b.width||!b.height)return;
+ const fitBefore=!width||scale<=min, cx=(width/2-dx)/scale,cy=(height/2-dy)/scale;
+ width=b.width;height=b.height;
+ canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+ ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
+ ctx.imageSmoothingQuality="high";
+ min=Math.min(width/w,height/h);
+ if(fitBefore||scale<=min)fit();
+ else{dx=width/2-cx*scale;dy=height/2-cy*scale;draw()}
+}
+function zoom(f,x=width/2,y=height/2){
+ const next=Math.max(min,Math.min(min*48,scale*f));
+ dx=x-(x-dx)*next/scale;dy=y-(y-dy)*next/scale;scale=next;
+ if(next===min)fit();else draw()
+}
+function selectPoint(p){
+ picked=p;
+ $("point").hidden=!p;
+ $("values").replaceChildren();
+ if(p){
+  const row=(key,value)=>{
+   const dt=document.createElement("dt"),dd=document.createElement("dd");
+   dt.textContent=key;dd.textContent=value;$("values").append(dt,dd);
+  };
+  row("Prediction",names[p[2]]);
+  if(reference){
+   row("Reference",p[9]);
+   row("Result",!p[3]?"Unscored":p[2]===p[3]?"Agreement":p[2]===2?"False positive":"Missed tumor");
+   row("0.5.0",p[10]);
+  }
+  row("Status",p[8]?"Needs review":"Screened");
+  row("Tumor margin",(-p[4]).toFixed(2));
+  row("Main contribution",measures[p[6]]);
+  row("Position",Math.round(p[0])+", "+Math.round(p[1]));
+  panel(true);
+  $("point").scrollIntoView({block:"nearest"});
+ }
+ draw();
+}
+function pick(x,y){
+ let best=Math.max(9,Number($("radius").value)/2+3)**2,p=null;
+ for(const v of points)if(boxes[layer(v)].checked&&filter(v)){
+  const d=(dx+v[0]*scale-x)**2+(dy+v[1]*scale-y)**2;
+  if(d<best){p=v;best=d}
+ }
+ selectPoint(p);
+}
+const touches=new Map();
+let drag=null,pinch=null;
+function pointer(e){
+ const rect=canvas.getBoundingClientRect();
+ return [e.clientX-rect.left,e.clientY-rect.top];
+}
+function gesture(){
+ const [[x,y],[a,b]]=touches.values();
+ return [(x+a)/2,(y+b)/2,Math.max(1,Math.hypot(a-x,b-y))];
+}
+canvas.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,...pointer(e))};
+canvas.onpointerdown=e=>{
+ if(e.button!==0)return;
+ canvas.setPointerCapture(e.pointerId);
+ touches.set(e.pointerId,pointer(e));
+ if(touches.size===1)drag=[...pointer(e),dx,dy];
+ else{drag=null;pinch=gesture()}
+};
+canvas.onpointermove=e=>{
+ if(!touches.has(e.pointerId))return;
+ const [x,y]=pointer(e);touches.set(e.pointerId,[x,y]);
+ if(pinch&&touches.size===2){
+  const next=gesture();
+  dx+=next[0]-pinch[0];dy+=next[1]-pinch[1];
+  zoom(next[2]/pinch[2],next[0],next[1]);pinch=next;
+ }else if(drag&&Math.hypot(x-drag[0],y-drag[1])>=4){
+  dx=drag[2]+x-drag[0];dy=drag[3]+y-drag[1];draw()
+ }
+};
+canvas.onpointerup=canvas.onpointercancel=e=>{
+ const [x,y]=pointer(e);
+ if(e.type==="pointerup"&&drag&&Math.hypot(x-drag[0],y-drag[1])<4)pick(x,y);
+ touches.delete(e.pointerId);drag=null;pinch=touches.size>=2?gesture():null;
+};
+$("plus").onclick=()=>zoom(1.35);
+$("minus").onclick=()=>zoom(1/1.35);
+$("fit").onclick=fit;
+$("clear").onclick=()=>selectPoint(null);
+window.onkeydown=e=>{
+ if(e.key==="Escape"){if(picked)selectPoint(null);else if(narrow.matches)panel(false)}
+ if(["INPUT","BUTTON","SELECT"].includes(e.target.tagName))return;
+ if(e.code==="Space"){e.preventDefault();if(!e.repeat)$("visible").click()}
+ if(e.key==="+"||e.key==="=")zoom(1.35);
+ if(e.key==="-")zoom(1/1.35);
+ if(e.key==="0")fit();
+};
+markers();resize();
+new ResizeObserver(resize).observe($("viewport"));
+</script>
+</body></html>
