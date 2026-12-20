@@ -1,0 +1,17 @@
+group,reference,n,previous_tumor,tumor_screened,tumor_review,stroma_screened,stroma_review
+Peng,Acinar tissue,680,161,49,594,9,28
+Peng,Adenocarcinoma,1181,696,421,450,134,176
+Peng,Blood vessel,84,27,15,38,13,18
+Peng,Inflammation,289,71,35,200,5,49
+Peng,Other,82,53,13,60,4,5
+Peng,Stroma,4220,352,95,441,2930,754
+Kim SVS,No mask,230,2,37,45,63,85
+Kim SVS,Outside PDAC,7254,20,202,359,5691,1002
+Kim SVS,PDAC,1042,9,418,347,77,200
+Kim tiles,No mask,5,0,0,1,2,2
+Kim tiles,Outside PDAC,3611,52,256,560,1733,1062
+Kim tiles,PDAC,809,41,223,312,73,201
+Moncada,Cancer-rich,704,595,384,251,1,68
+Moncada,Duct epithelium,185,1,0,4,132,49
+Moncada,Interstitium,429,4,0,12,341,76
+Moncada,Normal pancreas,200,37,9,36,120,35

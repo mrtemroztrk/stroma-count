@@ -78,6 +78,8 @@ Image dots are sampling predictions. Use a labeled mask for pixel area measureme
 
 The rules were developed with pancreatic H&E material from [Peng et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12923980/), [Moncada et al.](https://doi.org/10.1038/s41587-019-0392-8) and [Kim et al.](https://doi.org/10.3389/fonc.2024.1346237). The studies use different labels. Results on these data do not establish performance on new patients.
 
+See the [open-data benchmark and citations](benchmark.md) for data accessions, the original annotation sources, exact denominators and a way to recheck the summary metrics.
+
 ## Building from source
 
 From the repository root, run the following commands in a clean Python environment.

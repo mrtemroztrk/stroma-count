@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite StromaCount and the original studies for any datasets you use. See docs/benchmark.md."
+title: StromaCount
+type: software
+authors:
+  - name: mrtemroztrk
+repository-code: "https://github.com/mrtemroztrk/stroma-count"
+url: "https://pypi.org/project/stromacount/"
+version: "0.6.1"

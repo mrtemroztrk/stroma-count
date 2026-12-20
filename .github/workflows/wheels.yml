@@ -44,6 +44,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: |
+          python benchmarks/recount.py
           python tools_embed_view.py
           git diff --exit-code -- focus/view.h
           python -m pip install build twine

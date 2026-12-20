@@ -48,4 +48,10 @@ print(analyze(mask, roi=region)["stroma_pixels"])  # 2
 
 The percentage uses only tumor and stroma pixels. The optional region includes tumor pixels and their surroundings within the specified radius.
 
+## Open-data benchmark
+
+In a seven-section comparison using [Peng et al.](https://doi.org/10.1016/j.xcrm.2026.102611) and [GEO GSE311783](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE311783), 4,555 of 5,401 tumor or stroma spots agreed with the digitized pathologist labels (84.34%). Including other tissue types reduced tumor precision to 36.13%. These are development results.
+
+[Kim et al.](https://doi.org/10.3389/fonc.2024.1346237) and [Moncada et al.](https://doi.org/10.1038/s41587-019-0392-8) provided separate regional comparisons. See the [benchmark methods, original datasets and citations](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/benchmark.md) for the selection criteria, exclusions and per-study results. The source distribution also includes the guide, aggregate counts and recalculation script.
+
 [Usage guide and build instructions](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/usage.md)
