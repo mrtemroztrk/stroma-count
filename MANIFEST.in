@@ -3,7 +3,7 @@ recursive-include dots *.h *.c
 recursive-include focus *.h *.c
 include focus/view.html tools_embed_view.py
 recursive-include docs *.md
-include examples/review.py
+include examples/review.py examples/stromacount.ipynb
 recursive-include tests *.py
 include benchmarks/recount.py benchmarks/metrics.csv benchmarks/classes.csv
 include CITATION.cff

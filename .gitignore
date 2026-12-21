@@ -9,3 +9,5 @@ dist/
 wheelhouse/
 *.html
 !focus/view.html
+.ipynb_checkpoints/
+stromacount-demo/

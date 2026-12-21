@@ -2,25 +2,33 @@
 
 StromaCount is a small C extension for Python that helps researchers inspect **tumor and stroma candidates** in pancreatic H&E sections. It can also count pixels in an existing segmentation mask. It runs locally and has no third-party runtime dependencies.
 
-## Run your first example
+## Try a real PDAC section
 
-Choose a guide and run the commands in order. Each starts in a terminal, installs [StromaCount from PyPI](https://pypi.org/project/stromacount/) in a private Python environment and opens a real pancreatic cancer section in your browser. You do not need a GitHub checkout or your own image.
+**[Open in Google Colab](https://colab.research.google.com/github/mrtemroztrk/stroma-count/blob/main/examples/stromacount.ipynb)** · [Download the notebook](https://github.com/mrtemroztrk/stroma-count/raw/refs/heads/main/examples/stromacount.ipynb?download=1) · [Preview on GitHub](https://github.com/mrtemroztrk/stroma-count/blob/main/examples/stromacount.ipynb)
 
-| System | Start here |
-| --- | --- |
-| Linux | [Terminal, including servers and SSH](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/linux.md) |
-| Windows | [PowerShell](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/windows.md) |
-| macOS | [Terminal on Apple silicon and Intel](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/macos.md) |
+1. In Colab, choose **Runtime → Run all**. In Jupyter, open the downloaded notebook in a fresh Python kernel and select **Run All**. A CPU is enough.
+2. The notebook installs StromaCount, downloads the [ST11588 pancreatic H&E image from NCBI GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM9331990), verifies the file and generates **review.html**.
+3. Open the downloaded HTML in a browser. In Jupyter, use the link in the last cell or download the file from `stromacount-demo`. Select a dot to see its score or press **Space** to compare the tissue with and without markers.
 
-The [ST11588 example](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM9331990) produces an offline report with 653 candidate dots in version 0.6.1. The [walkthrough](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/usage.md#check-the-example-report) explains what to look for and how to switch to your own image.
+With the default settings, this example yields 501 green stroma candidates and 152 red tumor candidates. The 653 dots are predictions on a development sample. [Read the result breakdown](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/usage.md#check-the-example-report) before interpreting them.
 
-## Install in an existing Python environment
+## Run it on your computer
+
+Each guide starts with the Python version check, creates a virtual environment and walks through the same example and your own image. Use CPython 3.10 or newer.
+
+| Installation guide | Terminal | What it covers |
+| --- | --- | --- |
+| [Linux](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/linux.md) | Bash | Debian, Ubuntu, Fedora, SSH and phone access |
+| [Windows](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/windows.md) | PowerShell | Installation without changing the execution policy |
+| [macOS](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/macos.md) | Terminal | Apple silicon, Intel and Python certificates |
+
+You can also [download the notebook and all guides together from PyPI](https://files.pythonhosted.org/packages/source/s/stromacount/stromacount-0.6.2.tar.gz). Extract the archive and open `examples/stromacount.ipynb` or the files in `docs/`. To use Colab with a local copy, choose **File → Upload notebook**.
+
+If you already have a Python environment, install with pip.
 
 ```bash
 python -m pip install stromacount
 ```
-
-Use CPython 3.10 or newer. If pip builds from source, you need a C11 compiler and Python development headers.
 
 ## Inspect a section
 
@@ -33,7 +41,7 @@ print(report)  # review.html
 
 Open **review.html** in a browser. Green dots mark stroma candidates and red dots mark tumor candidates. Toggle each layer in the left panel, zoom in, or click a dot to see what influenced the prediction. Hollow dots need closer review.
 
-The report works offline and contains a copy of the image. Check for identifying information before sharing it.
+The report works offline and contains a copy of the image. Keep sensitive images in an approved local environment and check for identifying information before sharing a report.
 
 Use an RGB TIFF, BigTIFF, PNG, JPEG, BMP or PPM file. Some pyramidal SVS files are supported. If the image lacks scale metadata, supply the known micrometers per pixel, for example `create_dots("section.png", "review", mpp=0.5)`.
 

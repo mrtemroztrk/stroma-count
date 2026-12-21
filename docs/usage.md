@@ -1,5 +1,7 @@
 # Using StromaCount
 
+[Run the public example in Colab](https://colab.research.google.com/github/mrtemroztrk/stroma-count/blob/main/examples/stromacount.ipynb) · [Download the Jupyter notebook](https://github.com/mrtemroztrk/stroma-count/raw/refs/heads/main/examples/stromacount.ipynb?download=1)
+
 ## Choose your operating system
 
 Start with [Linux](linux.md), [Windows](windows.md) or [macOS](macos.md). Each guide takes you from an empty folder to an interactive report using the same public H&E image. If you already have a virtual environment, you can install directly in it.
@@ -18,7 +20,7 @@ The [example script](../examples/review.py) reads the compressed PNG directly. O
 
 1. Press **Space** to compare the unmarked tissue with the predictions. Zoom in and click a red or green dot. **Tumor margin** is the signed decision score. **Main contribution** names the measurement or baseline with the largest absolute contribution.
 2. Choose **Needs review only** to see hollow dots. A small margin or a second set of rules can flag a dot for review without changing its color.
-3. Return to **All candidates** before comparing the layers. The following counts come from StromaCount 0.6.1 with default spacing.
+3. Return to **All candidates** before comparing the layers. The following counts come from StromaCount 0.6.2 with default spacing.
 
 | Layer | Screened | Needs review | All candidates |
 | --- | ---: | ---: | ---: |

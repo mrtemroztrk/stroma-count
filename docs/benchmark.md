@@ -6,7 +6,7 @@ These are development results. We examined results from all three studies while 
 
 [Per-section counts and metrics](../benchmarks/metrics.csv) · [Counts by reference class](../benchmarks/classes.csv) · [Recalculation script](../benchmarks/recount.py) · [Usage guide](usage.md)
 
-Version 0.6.1 ships the same C scoring code and fitted tables as 0.6.0. It adds the benchmark documentation and distribution builds. The measurements below refer to the original 0.6.0 evaluation.
+Versions 0.6.1 and 0.6.2 use the same C scoring code and fitted tables as 0.6.0. The notebook uses the installed model and the default sampling grid. The measurements below refer to the original 0.6.0 evaluation.
 
 ## What was measured
 

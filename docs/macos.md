@@ -1,5 +1,7 @@
 # StromaCount on macOS
 
+[Run the public example in Colab](https://colab.research.google.com/github/mrtemroztrk/stroma-count/blob/main/examples/stromacount.ipynb) · [Download the Jupyter notebook](https://github.com/mrtemroztrk/stroma-count/raw/refs/heads/main/examples/stromacount.ipynb?download=1)
+
 You will install [StromaCount](https://pypi.org/project/stromacount/) from PyPI, download a public pancreatic cancer H&E image and create **review.html**. Run each block in order in the same terminal. Stop if a command fails. You only need internet access for installation and the sample download.
 
 ## 1. Check Python
@@ -24,7 +26,7 @@ python3 -m venv .venv
 .venv/bin/python -c "import stromacount; from importlib.metadata import version; print(version('stromacount'))"
 ```
 
-The last line prints the installed version. For the exact release used below, run `.venv/bin/python -m pip install "stromacount==0.6.1"`.
+The last line prints the installed version. For the exact release used below, run `.venv/bin/python -m pip install "stromacount==0.6.2"`.
 
 ## 3. Download a real PDAC section
 
@@ -62,7 +64,7 @@ Run this command to open the report in your default browser.
 open review.html
 ```
 
-With **All candidates** selected, the 0.6.1 example has 501 green stroma candidates and 152 red tumor candidates. Toggle a layer, press **Space** to hide both, or select a dot to see its score. Hollow dots need review. These are research predictions on a development sample. They do not establish a diagnosis.
+With **All candidates** selected, the 0.6.2 example has 501 green stroma candidates and 152 red tumor candidates. Toggle a layer, press **Space** to hide both, or select a dot to see its score. Hollow dots need review. These are research predictions on a development sample. They do not establish a diagnosis.
 
 ## 6. Use your own image
 

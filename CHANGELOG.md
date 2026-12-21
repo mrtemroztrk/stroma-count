@@ -1,5 +1,11 @@
 # Release history
 
+## 0.6.2
+
+- Added a runnable Colab and Jupyter notebook that installs StromaCount, verifies a public PDAC image from NCBI GEO and generates an offline report.
+- Linked the Linux, Windows and macOS guides from the project description. The source archive includes the notebook, Python example and guides.
+- Kept the C extension, scoring rules and public API unchanged.
+
 ## 0.6.1
 
 - Documented the open-data evaluation, tissue labels, regional references and citations.

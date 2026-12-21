@@ -6,4 +6,4 @@ authors:
   - name: mrtemroztrk
 repository-code: "https://github.com/mrtemroztrk/stroma-count"
 url: "https://pypi.org/project/stromacount/"
-version: "0.6.1"
+version: "0.6.2"
