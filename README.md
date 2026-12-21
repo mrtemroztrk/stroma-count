@@ -2,13 +2,25 @@
 
 StromaCount is a small C extension for Python that helps researchers inspect **tumor and stroma candidates** in pancreatic H&E sections. It can also count pixels in an existing segmentation mask. It runs locally and has no third-party runtime dependencies.
 
-## Install
+## Run your first example
+
+Choose a guide and run the commands in order. Each starts in a terminal, installs [StromaCount from PyPI](https://pypi.org/project/stromacount/) in a private Python environment and opens a real pancreatic cancer section in your browser. You do not need a GitHub checkout or your own image.
+
+| System | Start here |
+| --- | --- |
+| Linux | [Terminal, including servers and SSH](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/linux.md) |
+| Windows | [PowerShell](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/windows.md) |
+| macOS | [Terminal on Apple silicon and Intel](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/macos.md) |
+
+The [ST11588 example](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM9331990) produces an offline report with 653 candidate dots in version 0.6.1. The [walkthrough](https://github.com/mrtemroztrk/stroma-count/blob/main/docs/usage.md#check-the-example-report) explains what to look for and how to switch to your own image.
+
+## Install in an existing Python environment
 
 ```bash
 python -m pip install stromacount
 ```
 
-Use CPython 3.10 or newer on Linux, macOS or Windows. If pip builds from source, you need a C11 compiler and Python development headers.
+Use CPython 3.10 or newer. If pip builds from source, you need a C11 compiler and Python development headers.
 
 ## Inspect a section
 
