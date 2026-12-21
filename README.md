@@ -4,7 +4,7 @@ StromaCount is a small C extension for Python that helps researchers inspect **t
 
 ## Try a real PDAC section
 
-**[Open in Google Colab](https://colab.research.google.com/github/mrtemroztrk/stroma-count/blob/main/examples/stromacount.ipynb)** · [Download the notebook](https://github.com/mrtemroztrk/stroma-count/raw/refs/heads/main/examples/stromacount.ipynb?download=1) · [Preview on GitHub](https://github.com/mrtemroztrk/stroma-count/blob/main/examples/stromacount.ipynb)
+**[Open in Google Colab](https://colab.research.google.com/github/mrtemroztrk/stroma-count/blob/main/examples/stromacount.ipynb)** · [Download the notebook](https://github.com/mrtemroztrk/stroma-count/releases/download/v0.6.2/stromacount.ipynb) · [Preview on GitHub](https://github.com/mrtemroztrk/stroma-count/blob/main/examples/stromacount.ipynb)
 
 1. In Colab, choose **Runtime → Run all**. In Jupyter, open the downloaded notebook in a fresh Python kernel and select **Run All**. A CPU is enough.
 2. The notebook installs StromaCount, downloads the [ST11588 pancreatic H&E image from NCBI GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM9331990), verifies the file and generates **review.html**.

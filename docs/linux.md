@@ -1,6 +1,6 @@
 # StromaCount on Linux
 
-[Run the public example in Colab](https://colab.research.google.com/github/mrtemroztrk/stroma-count/blob/main/examples/stromacount.ipynb) · [Download the Jupyter notebook](https://github.com/mrtemroztrk/stroma-count/raw/refs/heads/main/examples/stromacount.ipynb?download=1)
+[Run the public example in Colab](https://colab.research.google.com/github/mrtemroztrk/stroma-count/blob/main/examples/stromacount.ipynb) · [Download the Jupyter notebook](https://github.com/mrtemroztrk/stroma-count/releases/download/v0.6.2/stromacount.ipynb)
 
 You will install [StromaCount](https://pypi.org/project/stromacount/) from PyPI, download a public pancreatic cancer H&E image and create **review.html**. Run each block in order in the same terminal. Stop if a command fails. You only need internet access for installation and the sample download.
 

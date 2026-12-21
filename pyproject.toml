@@ -27,7 +27,7 @@ py-modules = []
 Repository = "https://github.com/mrtemroztrk/stroma-count"
 Documentation = "https://github.com/mrtemroztrk/stroma-count/blob/main/docs/usage.md"
 "Run in Colab" = "https://colab.research.google.com/github/mrtemroztrk/stroma-count/blob/main/examples/stromacount.ipynb"
-"Download notebook" = "https://github.com/mrtemroztrk/stroma-count/raw/refs/heads/main/examples/stromacount.ipynb?download=1"
+"Download notebook" = "https://github.com/mrtemroztrk/stroma-count/releases/download/v0.6.2/stromacount.ipynb"
 "Linux guide" = "https://github.com/mrtemroztrk/stroma-count/blob/main/docs/linux.md"
 "Windows guide" = "https://github.com/mrtemroztrk/stroma-count/blob/main/docs/windows.md"
 "macOS guide" = "https://github.com/mrtemroztrk/stroma-count/blob/main/docs/macos.md"
